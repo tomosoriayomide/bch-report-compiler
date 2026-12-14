@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d213f">
+  <meta name="description" content="BCH Report Compiler — compile WhatsApp executive growth reports into one consolidated chapter report.">
+  <title>BCH Report Compiler</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1c35'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">BCH</div>
+        <div class="brand-text">
+          <strong>Report Compiler</strong>
+          <span>Beyond Campus Hub</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Workspace</div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item" data-view="dashboard" type="button"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="compile" type="button"><i data-lucide="file-plus-2"></i><span>New Compilation</span></button>
+        <button class="nav-item" data-view="reports" type="button"><i data-lucide="files"></i><span>Submitted Reports</span></button>
+        <button class="nav-item" data-view="statistics" type="button"><i data-lucide="bar-chart-3"></i><span>Chapter Statistics</span></button>
+        <button class="nav-item" data-view="generated" type="button"><i data-lucide="file-text"></i><span>Generated Reports</span></button>
+      </nav>
+
+      <div class="sidebar-section-label">Preferences</div>
+      <nav class="nav">
+        <button class="nav-item" data-view="settings" type="button"><i data-lucide="settings-2"></i><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-icon"><i data-lucide="shield-check"></i></div>
+        <div>
+          <strong>Offline friendly</strong>
+          <span>All data stays in this browser.</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="topbar-titles">
+          <span class="topbar-kicker" id="topbarKicker">Workspace</span>
+          <h1 id="topbarTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="chip chip-soft" id="chapterChip" hidden><i data-lucide="map-pin"></i><span id="chapterChipText"></span></span>
+          <span class="chip chip-soft" id="dateChip" hidden><i data-lucide="calendar-days"></i><span id="dateChipText"></span></span>
+          <button class="btn btn-primary btn-sm" id="topNewButton" type="button"><i data-lucide="plus"></i><span>New compilation</span></button>
+        </div>
+      </header>
+
+      <main class="content" id="viewRoot" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="storage-banner" id="storageBanner" hidden></div>
+</body>
+</html>
